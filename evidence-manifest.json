@@ -1,0 +1,155 @@
+{
+  "description": "SHA-256 of retained original local evidence. Original files may contain host paths and are not redistributed. Exported values and first answers are allowlisted from these sources; hashes do not by themselves prove measurement accuracy.",
+  "entries": [
+    {
+      "id": "acceptance-report",
+      "sha256": "a19fbdf40d3ad97f64fb339b97829d873a8cbca8c21e2978e3991960d5257b9b",
+      "bytes": 5079
+    },
+    {
+      "id": "performance-table",
+      "sha256": "ab55b0eb37548fb5b64e6ba42857f365292dbc2d75d5b6ff5407db7cfe7724ed",
+      "bytes": 4949
+    },
+    {
+      "id": "benchmark-summary",
+      "sha256": "15ebae9c25bbf49b813769a4ac1969aecf721a59f276106a16d15968b1f0b860",
+      "bytes": 133293
+    },
+    {
+      "id": "model-metadata",
+      "sha256": "59766a7c8113b9cde18f27834719a416f9a263cf7b4133f184f0609b5b8d5b82",
+      "bytes": 1324
+    },
+    {
+      "id": "cpu-image-preprocess",
+      "sha256": "2e5eeccd9abf8a514505e07b7efcf887a61de63046c34251151cc94749348a21",
+      "bytes": 622
+    },
+    {
+      "id": "cpu-jpeg-decode",
+      "sha256": "031198f4a35b9f4bfad673994b67bdf297dd94a8d9af0eaa3f468491d2f6406c",
+      "bytes": 715
+    },
+    {
+      "id": "desktop-control-result",
+      "sha256": "4c729762be912143ae6c5108094ae1cd7b245757b9ec40158b2dcbcf2cc46091",
+      "bytes": 544
+    },
+    {
+      "id": "current-host-observation",
+      "sha256": "b07e8dcfb6b9515301cc266f4327aa28e9161934548b21d4dacbf0fa2cda3571",
+      "bytes": 380
+    },
+    {
+      "id": "vulkan-4096-A",
+      "sha256": "0c6f908802864d4879910d2ac714519226f3691d581eee8724b8fade7e59fc2e",
+      "bytes": 2534
+    },
+    {
+      "id": "vulkan-4096-B",
+      "sha256": "cb2e81ccf60afdf628c90f16f66c793a5a9a8f8450814587cc6e208d696f20d4",
+      "bytes": 2118
+    },
+    {
+      "id": "vulkan-4096-C",
+      "sha256": "c729ea458ff9c815f5968efb835bdd13ecd5f971b62a3b3ccd9b88b738d12d40",
+      "bytes": 2103
+    },
+    {
+      "id": "vulkan-4096-warmup",
+      "sha256": "89bb457e26763ca19afb5d42946e0e87dfcb004292938bb13ae9f3901a157f86",
+      "bytes": 2541
+    },
+    {
+      "id": "vulkan-4096-T1",
+      "sha256": "f1e6a9df583d4a367a0d726b90ed7e80869a394ee52d6754d34834ea5a872f9f",
+      "bytes": 2538
+    },
+    {
+      "id": "vulkan-4096-T2",
+      "sha256": "061a1b5678f620375711898f937ecdf5e6eadb8087de9ea1ef50393dd8c85448",
+      "bytes": 2535
+    },
+    {
+      "id": "vulkan-4096-T3",
+      "sha256": "7e8fc33c4a0ea57ade383a1facaf7cc8642452e06af31ba0b873ab32713b8b17",
+      "bytes": 2535
+    },
+    {
+      "id": "vulkan-8192-warmup",
+      "sha256": "5f2c04aaf8add0621d82dcf2a79f05c7f3c733f014525b64905628cdd973fa65",
+      "bytes": 2542
+    },
+    {
+      "id": "vulkan-8192-T1",
+      "sha256": "b34045cbc25a90d00ca79bd04fadb69af169ecd0b138213324ec0cbe16c1dbb6",
+      "bytes": 2539
+    },
+    {
+      "id": "vulkan-8192-T2",
+      "sha256": "c304fa5095b2d1f38d5921e8e93a3d364f658f15cf7faf60331effadd3cd5444",
+      "bytes": 2536
+    },
+    {
+      "id": "vulkan-8192-T3",
+      "sha256": "dab9ad2e849165332240bd302eaf1104ad98273228254240d54b56e091ae8e68",
+      "bytes": 2536
+    },
+    {
+      "id": "hip-4096-A",
+      "sha256": "6e92c863fdd762e878ba50b5353c206af4f1e34d001801ab0b95a8d98ca05bdc",
+      "bytes": 2577
+    },
+    {
+      "id": "hip-4096-B",
+      "sha256": "d2e3c912b6ce4e9f26fd57fc8a354243d8ebd567ecead5ed66e5e1cbec8789a1",
+      "bytes": 2120
+    },
+    {
+      "id": "hip-4096-C",
+      "sha256": "7a33bef1001d2555a7ecf6ad55b427011fb7125520a4be5e0835da018beb9a6d",
+      "bytes": 2107
+    },
+    {
+      "id": "hip-4096-warmup",
+      "sha256": "f3068fc5f67cad7661bb21f198eb0dbf72f4868bddc8b603501d41a8985e277b",
+      "bytes": 2582
+    },
+    {
+      "id": "hip-4096-T1",
+      "sha256": "7fe992b9bd03c62e1822c116c519ef11cd8383d13ebf39e2814bc2d8d9dc0c34",
+      "bytes": 2581
+    },
+    {
+      "id": "hip-4096-T2",
+      "sha256": "b868cef298fd093c93d4e9cd10aa496611b000ca0849b5c07b4231d306e527ed",
+      "bytes": 2582
+    },
+    {
+      "id": "hip-4096-T3",
+      "sha256": "4e3c67551b67beeb09c37db3717b999c5ff75294c1ea3e2fd96b7fa8e8114e13",
+      "bytes": 2580
+    },
+    {
+      "id": "hip-8192-warmup",
+      "sha256": "92154060e9d01fc02ecab7f82e6d553aa489528cddbcd614d48a45ef81aceb54",
+      "bytes": 2584
+    },
+    {
+      "id": "hip-8192-T1",
+      "sha256": "eba803d3ddd15a89615b0e9c9a035c01443c9f4a4fd9233676d8b67d1c38b15a",
+      "bytes": 2578
+    },
+    {
+      "id": "hip-8192-T2",
+      "sha256": "d8a6d358f0ba821747323c4f8d8a8bc580cdfb922ff51950227bb30653d72ecd",
+      "bytes": 2580
+    },
+    {
+      "id": "hip-8192-T3",
+      "sha256": "97d7129b9223704cf1f9e96d9d681bce7a7fccd1bf9dfc34cc71646341615459",
+      "bytes": 2579
+    }
+  ]
+}

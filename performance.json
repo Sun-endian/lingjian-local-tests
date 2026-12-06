@@ -1,0 +1,1784 @@
+{
+  "schema_version": 1,
+  "benchmark_date": "2026-11-23",
+  "export_date": "2026-12-06",
+  "scope": "Historical short-run performance observations; not a new inference run or a clinical accuracy study.",
+  "system_as_recorded_at_benchmark": {
+    "os": "Windows 11 Pro 26H2 build 26300.9974",
+    "cpu": "Intel Core i5-13600KF",
+    "ram_gib": 96,
+    "ram_type": "DDR4-2666",
+    "gpu": "AMD Radeon RX 9070 XT 16GB",
+    "gpu_architecture": "gfx1201",
+    "display_driver": "32.0.31044.16",
+    "amd_driver_label": "26.10.44",
+    "storage_type": "SATA SSD",
+    "llama_cpp_version": "0.4.1-dev b11009",
+    "llama_cpp_commit": "fb27a525d28381a16a4bb038858a10e4927381ca",
+    "compiler": "Clang 20.1.8 Windows x86_64",
+    "vulkan_device_api": "1.4.349"
+  },
+  "models": {
+    "revision": "bc86e70258c6a81d3ab3406e19fa4404ed8c2ffb",
+    "model_build": "fb27a525d28381a16a4bb038858a10e4927381ca",
+    "files": [
+      {
+        "name": "Lingjian-1.5.Q4_K_M.gguf",
+        "bytes": 5027785888,
+        "sha256": "aeb0bdc43068e9b41beab231d63e0ec7871211566d7bbc912909d20dceda291c",
+        "gguf_version": 3,
+        "metadata": {
+          "general.architecture": "qwen3vl",
+          "general.name": "Lingjian 1.5",
+          "qwen3vl.block_count": 36,
+          "general.quantization_version": 2,
+          "general.file_type": 15
+        },
+        "tensor_types": {
+          "Q6_K": 37,
+          "F32": 145,
+          "Q4_K": 217
+        }
+      },
+      {
+        "name": "Lingjian-1.5.mmproj-Q8_0.gguf",
+        "bytes": 752290368,
+        "sha256": "6e73b5a3addf121e94bc5ca5cbf2649feb107fc5cd0970c9e3854c2f01ecf6cc",
+        "gguf_version": 3,
+        "metadata": {
+          "general.architecture": "clip",
+          "general.name": "Lingjian 1.5",
+          "general.file_type": 7,
+          "clip.has_vision_encoder": true,
+          "clip.vision.image_size": 768,
+          "clip.vision.patch_size": 16,
+          "clip.projector_type": "qwen3vl_merger",
+          "general.quantization_version": 2
+        },
+        "tensor_types": {
+          "F32": 236,
+          "Q8_0": 89,
+          "F16": 27
+        }
+      }
+    ]
+  },
+  "public_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Blood-neutrophil1.jpg",
+    "author": "Echinaceapallida",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "dimensions": [
+      829,
+      745
+    ],
+    "sha256": "db424d2d9652136ca1341a25278c87114d0c15b0559cf484498d93756fa2f1cc",
+    "binary_included": false
+  },
+  "method": {
+    "gpu_layers": "all (37/37 reported by both backends)",
+    "temperature": 0,
+    "max_output_tokens": 256,
+    "concurrency": 1,
+    "fit": "off",
+    "contexts": [
+      4096,
+      8192
+    ],
+    "round_1": "A: Chinese text; B: public smear description; C: same smear with morphology differential prompt. A/B/C were measured at context 4096.",
+    "round_2": "Text only; one warmup plus three formal requests per backend/context; identical prompt and disabled prompt cache.",
+    "ttft_definition": "From request start to first nonempty streamed content or reasoning chunk; not a hardware-level individual-token timestamp.",
+    "load_time_definition": "From process creation to successful local health response; read/cache/order dependent.",
+    "memory_definition": "WDDM sampled maxima, approximately 250 ms intervals. Adapter total includes other applications.",
+    "preprocessing_definition": "Server image preprocessing not individually timed. Independent native CPU probes are reported separately and are not additive server timings."
+  },
+  "groups": {
+    "vulkan-4096": {
+      "process_start_to_health_s": 18.9425625000149,
+      "baseline_mib": {
+        "adapter_dedicated": 3427.46,
+        "adapter_shared": 445.58,
+        "adapter_capacity": 16188.53
+      },
+      "peak_memory_mib": {
+        "adapter_dedicated_peak_mib": 9660.41,
+        "adapter_shared_peak_mib": 527.97,
+        "process_dedicated_peak_mib": 6215.93,
+        "process_shared_peak_mib": 82.39,
+        "adapter_dedicated_free_min_mib": 6528.12
+      },
+      "wddm_samples": 143,
+      "trials_completed": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "warmup_completed": true,
+      "trial_stats": {
+        "ttft_s": {
+          "n": 3,
+          "median": 0.06395530002191663,
+          "min": 0.061135899974033237,
+          "max": 0.06459210009779781,
+          "values": [
+            0.061135899974033237,
+            0.06395530002191663,
+            0.06459210009779781
+          ]
+        },
+        "total_s": {
+          "n": 3,
+          "median": 2.555202699964866,
+          "min": 2.5540988999418914,
+          "max": 2.6246910000918433,
+          "values": [
+            2.5540988999418914,
+            2.555202699964866,
+            2.6246910000918433
+          ]
+        },
+        "prompt_per_second": {
+          "n": 3,
+          "median": 2266.4960701882655,
+          "min": 2179.1086742584,
+          "max": 2275.3546066755966,
+          "values": [
+            2275.3546066755966,
+            2266.4960701882655,
+            2179.1086742584
+          ]
+        },
+        "predicted_per_second": {
+          "n": 3,
+          "median": 102.2792222768157,
+          "min": 99.62003745713407,
+          "max": 102.35558329637159,
+          "values": [
+            102.2792222768157,
+            102.35558329637159,
+            99.62003745713407
+          ]
+        },
+        "completion_tokens": {
+          "n": 3,
+          "median": 256,
+          "min": 256,
+          "max": 256,
+          "values": [
+            256,
+            256,
+            256
+          ]
+        }
+      },
+      "trial_memory_mib": {
+        "adapter_dedicated_peak_mib": {
+          "n": 3,
+          "median": 9644.4,
+          "min": 9644.4,
+          "max": 9645.4,
+          "values": [
+            9644.4,
+            9644.4,
+            9645.4
+          ]
+        },
+        "adapter_shared_peak_mib": {
+          "n": 3,
+          "median": 527.97,
+          "min": 527.97,
+          "max": 527.97,
+          "values": [
+            527.97,
+            527.97,
+            527.97
+          ]
+        },
+        "process_dedicated_peak_mib": {
+          "n": 3,
+          "median": 6215.93,
+          "min": 6215.93,
+          "max": 6215.93,
+          "values": [
+            6215.93,
+            6215.93,
+            6215.93
+          ]
+        },
+        "process_shared_peak_mib": {
+          "n": 3,
+          "median": 82.39,
+          "min": 82.39,
+          "max": 82.39,
+          "values": [
+            82.39,
+            82.39,
+            82.39
+          ]
+        },
+        "adapter_dedicated_free_min_mib": {
+          "n": 3,
+          "median": 6544.13,
+          "min": 6543.13,
+          "max": 6544.13,
+          "values": [
+            6544.13,
+            6544.13,
+            6543.13
+          ]
+        }
+      },
+      "cli_probe": null,
+      "failure": null,
+      "gpu_log_evidence": [
+        "0.00.759.222 I cmn  common_param:   - Vulkan0 : AMD Radeon RX 9070 XT (16304 MiB, 15416 MiB free)",
+        "0.09.014.995 I llama_prepare_model_devices: using device Vulkan0 (AMD Radeon RX 9070 XT) (unknown id) - 15416 MiB free",
+        "0.13.210.546 I load_tensors: offloading 35 repeating layers to GPU",
+        "0.13.210.547 I load_tensors: offloaded 37/37 layers to GPU",
+        "0.13.210.552 I load_tensors:   CPU_Mapped model buffer size =   333.84 MiB",
+        "0.13.210.553 I load_tensors:      Vulkan0 model buffer size =  4455.34 MiB",
+        "0.15.385.570 I llama_kv_cache:    Vulkan0 KV buffer size =   576.00 MiB",
+        "0.15.438.242 I sched_reserve:    Vulkan0 compute buffer size =   124.02 MiB",
+        "0.15.438.248 I sched_reserve: Vulkan_Host compute buffer size =    44.02 MiB",
+        "0.15.444.060 I clip_ctx: CLIP using Vulkan0 backend",
+        "0.22.071.366 I reserve_compute_meta:    Vulkan0 compute buffer size =   109.39 MiB",
+        "0.22.071.376 I reserve_compute_meta:        CPU compute buffer size =     7.04 MiB"
+      ],
+      "requests": {
+        "A": {
+          "name": "A",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.5773585999850184,
+            "total_s": 3.142848699935712,
+            "prompt_per_second": 225.07233171305458,
+            "predicted_per_second": 99.35280414523277,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 550.934,
+            "predicted_n": 256,
+            "predicted_ms": 2566.611
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 9428.39,
+            "adapter_shared_peak_mib": 490.6,
+            "process_dedicated_peak_mib": 5983.42,
+            "process_shared_peak_mib": 45.02,
+            "adapter_dedicated_free_min_mib": 6760.14
+          },
+          "wddm_samples": 12,
+          "source_evidence_id": "vulkan-4096-A"
+        },
+        "B": {
+          "name": "B",
+          "answer_present": true,
+          "finish_reason": "stop",
+          "prompt_sha256": "46b8402ba99f7726424a343e1bcabaced5f681168bc06326c01e836e87d57b8c",
+          "image_sha256": "db424d2d9652136ca1341a25278c87114d0c15b0559cf484498d93756fa2f1cc",
+          "metrics": {
+            "ttft_s": 2.342885100049898,
+            "total_s": 4.230769400019199,
+            "prompt_per_second": 279.02990023373115,
+            "predicted_per_second": 101.15882465097557,
+            "completion_tokens": 192
+          },
+          "server_timing": {
+            "prompt_n": 640,
+            "prompt_ms": 2293.661,
+            "predicted_n": 192,
+            "predicted_ms": 1888.12
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": 1318.014,
+            "image_embed_decode_ms": 281,
+            "visual_tokens": 598
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 9660.41,
+            "adapter_shared_peak_mib": 527.97,
+            "process_dedicated_peak_mib": 6215.93,
+            "process_shared_peak_mib": 82.39,
+            "adapter_dedicated_free_min_mib": 6528.12
+          },
+          "wddm_samples": 16,
+          "source_evidence_id": "vulkan-4096-B"
+        },
+        "C": {
+          "name": "C",
+          "answer_present": true,
+          "finish_reason": "stop",
+          "prompt_sha256": "edf5fcd8b226544175f66e78b7ef6f058b530587413a940ed4c5a9b896efde7c",
+          "image_sha256": "db424d2d9652136ca1341a25278c87114d0c15b0559cf484498d93756fa2f1cc",
+          "metrics": {
+            "ttft_s": 0.5145609999308363,
+            "total_s": 2.415998399956152,
+            "prompt_per_second": 1393.6598292275985,
+            "predicted_per_second": 100.46529634106443,
+            "completion_tokens": 192
+          },
+          "server_timing": {
+            "prompt_n": 639,
+            "prompt_ms": 458.505,
+            "predicted_n": 192,
+            "predicted_ms": 1901.154
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": 182.706,
+            "image_embed_decode_ms": 195,
+            "visual_tokens": 598
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 9660.41,
+            "adapter_shared_peak_mib": 527.97,
+            "process_dedicated_peak_mib": 6215.93,
+            "process_shared_peak_mib": 82.39,
+            "adapter_dedicated_free_min_mib": 6528.12
+          },
+          "wddm_samples": 9,
+          "source_evidence_id": "vulkan-4096-C"
+        },
+        "warmup": {
+          "name": "warmup",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.06681580003350973,
+            "total_s": 2.6050364000257105,
+            "prompt_per_second": 2167.036577480296,
+            "predicted_per_second": 100.48057296780996,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 57.221,
+            "predicted_n": 256,
+            "predicted_ms": 2537.804
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 9658.15,
+            "adapter_shared_peak_mib": 527.97,
+            "process_dedicated_peak_mib": 6215.93,
+            "process_shared_peak_mib": 82.39,
+            "adapter_dedicated_free_min_mib": 6530.38
+          },
+          "wddm_samples": 10,
+          "source_evidence_id": "vulkan-4096-warmup"
+        },
+        "T1": {
+          "name": "T1",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.061135899974033237,
+            "total_s": 2.5540988999418914,
+            "prompt_per_second": 2275.3546066755966,
+            "predicted_per_second": 102.2792222768157,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 54.497,
+            "predicted_n": 256,
+            "predicted_ms": 2493.175
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 9644.4,
+            "adapter_shared_peak_mib": 527.97,
+            "process_dedicated_peak_mib": 6215.93,
+            "process_shared_peak_mib": 82.39,
+            "adapter_dedicated_free_min_mib": 6544.13
+          },
+          "wddm_samples": 10,
+          "source_evidence_id": "vulkan-4096-T1"
+        },
+        "T2": {
+          "name": "T2",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.06395530002191663,
+            "total_s": 2.555202699964866,
+            "prompt_per_second": 2266.4960701882655,
+            "predicted_per_second": 102.35558329637159,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 54.71,
+            "predicted_n": 256,
+            "predicted_ms": 2491.315
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 9644.4,
+            "adapter_shared_peak_mib": 527.97,
+            "process_dedicated_peak_mib": 6215.93,
+            "process_shared_peak_mib": 82.39,
+            "adapter_dedicated_free_min_mib": 6544.13
+          },
+          "wddm_samples": 10,
+          "source_evidence_id": "vulkan-4096-T2"
+        },
+        "T3": {
+          "name": "T3",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.06459210009779781,
+            "total_s": 2.6246910000918433,
+            "prompt_per_second": 2179.1086742584,
+            "predicted_per_second": 99.62003745713407,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 56.904,
+            "predicted_n": 256,
+            "predicted_ms": 2559.726
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 9645.4,
+            "adapter_shared_peak_mib": 527.97,
+            "process_dedicated_peak_mib": 6215.93,
+            "process_shared_peak_mib": 82.39,
+            "adapter_dedicated_free_min_mib": 6543.13
+          },
+          "wddm_samples": 10,
+          "source_evidence_id": "vulkan-4096-T3"
+        }
+      }
+    },
+    "vulkan-8192": {
+      "process_start_to_health_s": 4.245263899909332,
+      "baseline_mib": {
+        "adapter_dedicated": 3429.96,
+        "adapter_shared": 445.58,
+        "adapter_capacity": 16188.53
+      },
+      "peak_memory_mib": {
+        "adapter_dedicated_peak_mib": 10053.66,
+        "adapter_shared_peak_mib": 494.6,
+        "process_dedicated_peak_mib": 6574.19,
+        "process_shared_peak_mib": 49.02,
+        "adapter_dedicated_free_min_mib": 6134.87
+      },
+      "wddm_samples": 60,
+      "trials_completed": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "warmup_completed": true,
+      "trial_stats": {
+        "ttft_s": {
+          "n": 3,
+          "median": 0.06433890003245324,
+          "min": 0.0625006000045687,
+          "max": 0.07187510002404451,
+          "values": [
+            0.07187510002404451,
+            0.0625006000045687,
+            0.06433890003245324
+          ]
+        },
+        "total_s": {
+          "n": 3,
+          "median": 2.6319200000725687,
+          "min": 2.6152382000582293,
+          "max": 2.6550035000545904,
+          "values": [
+            2.6152382000582293,
+            2.6319200000725687,
+            2.6550035000545904
+          ]
+        },
+        "prompt_per_second": {
+          "n": 3,
+          "median": 2264.343888097586,
+          "min": 2182.0997430753528,
+          "max": 2320.0987913033714,
+          "values": [
+            2320.0987913033714,
+            2182.0997430753528,
+            2264.343888097586
+          ]
+        },
+        "predicted_per_second": {
+          "n": 3,
+          "median": 99.26068307698776,
+          "min": 98.44875645708022,
+          "max": 100.26682772271622,
+          "values": [
+            100.26682772271622,
+            99.26068307698776,
+            98.44875645708022
+          ]
+        },
+        "completion_tokens": {
+          "n": 3,
+          "median": 256,
+          "min": 256,
+          "max": 256,
+          "values": [
+            256,
+            256,
+            256
+          ]
+        }
+      },
+      "trial_memory_mib": {
+        "adapter_dedicated_peak_mib": {
+          "n": 3,
+          "median": 10053.66,
+          "min": 10044.91,
+          "max": 10053.66,
+          "values": [
+            10044.91,
+            10053.66,
+            10053.66
+          ]
+        },
+        "adapter_shared_peak_mib": {
+          "n": 3,
+          "median": 494.6,
+          "min": 494.6,
+          "max": 494.6,
+          "values": [
+            494.6,
+            494.6,
+            494.6
+          ]
+        },
+        "process_dedicated_peak_mib": {
+          "n": 3,
+          "median": 6574.19,
+          "min": 6574.19,
+          "max": 6574.19,
+          "values": [
+            6574.19,
+            6574.19,
+            6574.19
+          ]
+        },
+        "process_shared_peak_mib": {
+          "n": 3,
+          "median": 49.02,
+          "min": 49.02,
+          "max": 49.02,
+          "values": [
+            49.02,
+            49.02,
+            49.02
+          ]
+        },
+        "adapter_dedicated_free_min_mib": {
+          "n": 3,
+          "median": 6134.87,
+          "min": 6134.87,
+          "max": 6143.62,
+          "values": [
+            6143.62,
+            6134.87,
+            6134.87
+          ]
+        }
+      },
+      "cli_probe": null,
+      "failure": null,
+      "gpu_log_evidence": [
+        "0.00.140.131 I cmn  common_param:   - Vulkan0 : AMD Radeon RX 9070 XT (16304 MiB, 15416 MiB free)",
+        "0.00.220.172 I llama_prepare_model_devices: using device Vulkan0 (AMD Radeon RX 9070 XT) (unknown id) - 15416 MiB free",
+        "0.01.154.190 I load_tensors: offloading 35 repeating layers to GPU",
+        "0.01.154.190 I load_tensors: offloaded 37/37 layers to GPU",
+        "0.01.154.194 I load_tensors:   CPU_Mapped model buffer size =   333.84 MiB",
+        "0.01.154.195 I load_tensors:      Vulkan0 model buffer size =  4455.34 MiB",
+        "0.03.090.179 I llama_kv_cache:    Vulkan0 KV buffer size =  1152.00 MiB",
+        "0.03.152.662 I sched_reserve:    Vulkan0 compute buffer size =   128.02 MiB",
+        "0.03.152.670 I sched_reserve: Vulkan_Host compute buffer size =    48.02 MiB",
+        "0.03.154.791 I clip_ctx: CLIP using Vulkan0 backend"
+      ],
+      "requests": {
+        "warmup": {
+          "name": "warmup",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.10065390006639063,
+            "total_s": 2.6662278999574482,
+            "prompt_per_second": 1339.8018389860724,
+            "predicted_per_second": 99.40156360608604,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 92.551,
+            "predicted_n": 256,
+            "predicted_ms": 2565.352
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 10018.42,
+            "adapter_shared_peak_mib": 494.6,
+            "process_dedicated_peak_mib": 6564.44,
+            "process_shared_peak_mib": 49.02,
+            "adapter_dedicated_free_min_mib": 6170.11
+          },
+          "wddm_samples": 10,
+          "source_evidence_id": "vulkan-8192-warmup"
+        },
+        "T1": {
+          "name": "T1",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.07187510002404451,
+            "total_s": 2.6152382000582293,
+            "prompt_per_second": 2320.0987913033714,
+            "predicted_per_second": 100.26682772271622,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 53.446,
+            "predicted_n": 256,
+            "predicted_ms": 2543.214
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 10044.91,
+            "adapter_shared_peak_mib": 494.6,
+            "process_dedicated_peak_mib": 6574.19,
+            "process_shared_peak_mib": 49.02,
+            "adapter_dedicated_free_min_mib": 6143.62
+          },
+          "wddm_samples": 10,
+          "source_evidence_id": "vulkan-8192-T1"
+        },
+        "T2": {
+          "name": "T2",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.0625006000045687,
+            "total_s": 2.6319200000725687,
+            "prompt_per_second": 2182.0997430753528,
+            "predicted_per_second": 99.26068307698776,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 56.826,
+            "predicted_n": 256,
+            "predicted_ms": 2568.993
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 10053.66,
+            "adapter_shared_peak_mib": 494.6,
+            "process_dedicated_peak_mib": 6574.19,
+            "process_shared_peak_mib": 49.02,
+            "adapter_dedicated_free_min_mib": 6134.87
+          },
+          "wddm_samples": 9,
+          "source_evidence_id": "vulkan-8192-T2"
+        },
+        "T3": {
+          "name": "T3",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.06433890003245324,
+            "total_s": 2.6550035000545904,
+            "prompt_per_second": 2264.343888097586,
+            "predicted_per_second": 98.44875645708022,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 54.762,
+            "predicted_n": 256,
+            "predicted_ms": 2590.18
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 10053.66,
+            "adapter_shared_peak_mib": 494.6,
+            "process_dedicated_peak_mib": 6574.19,
+            "process_shared_peak_mib": 49.02,
+            "adapter_dedicated_free_min_mib": 6134.87
+          },
+          "wddm_samples": 11,
+          "source_evidence_id": "vulkan-8192-T3"
+        }
+      }
+    },
+    "hip-4096": {
+      "process_start_to_health_s": 5.720041499938816,
+      "baseline_mib": {
+        "adapter_dedicated": 3469.71,
+        "adapter_shared": 445.58,
+        "adapter_capacity": 16188.53
+      },
+      "peak_memory_mib": {
+        "adapter_dedicated_peak_mib": 10174.12,
+        "adapter_shared_peak_mib": 576.99,
+        "process_dedicated_peak_mib": 6644.89,
+        "process_shared_peak_mib": 131.41,
+        "adapter_dedicated_free_min_mib": 6014.41
+      },
+      "wddm_samples": 102,
+      "trials_completed": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "warmup_completed": true,
+      "trial_stats": {
+        "ttft_s": {
+          "n": 3,
+          "median": 0.05459139996673912,
+          "min": 0.051526400027796626,
+          "max": 0.05621949990745634,
+          "values": [
+            0.05459139996673912,
+            0.05621949990745634,
+            0.051526400027796626
+          ]
+        },
+        "total_s": {
+          "n": 3,
+          "median": 2.814187900046818,
+          "min": 2.8009307000320405,
+          "max": 2.8154651999939233,
+          "values": [
+            2.8009307000320405,
+            2.8154651999939233,
+            2.814187900046818
+          ]
+        },
+        "prompt_per_second": {
+          "n": 3,
+          "median": 2677.4339818193594,
+          "min": 2608.4395641381634,
+          "max": 2742.877366837728,
+          "values": [
+            2742.877366837728,
+            2608.4395641381634,
+            2677.4339818193594
+          ]
+        },
+        "predicted_per_second": {
+          "n": 3,
+          "median": 92.42227920589329,
+          "min": 92.31658143372358,
+          "max": 92.85669808136213,
+          "values": [
+            92.85669808136213,
+            92.42227920589329,
+            92.31658143372358
+          ]
+        },
+        "completion_tokens": {
+          "n": 3,
+          "median": 256,
+          "min": 256,
+          "max": 256,
+          "values": [
+            256,
+            256,
+            256
+          ]
+        }
+      },
+      "trial_memory_mib": {
+        "adapter_dedicated_peak_mib": {
+          "n": 3,
+          "median": 10042.35,
+          "min": 10041.6,
+          "max": 10042.35,
+          "values": [
+            10042.35,
+            10041.6,
+            10042.35
+          ]
+        },
+        "adapter_shared_peak_mib": {
+          "n": 3,
+          "median": 576.99,
+          "min": 576.99,
+          "max": 576.99,
+          "values": [
+            576.99,
+            576.99,
+            576.99
+          ]
+        },
+        "process_dedicated_peak_mib": {
+          "n": 3,
+          "median": 6644.89,
+          "min": 6644.89,
+          "max": 6644.89,
+          "values": [
+            6644.89,
+            6644.89,
+            6644.89
+          ]
+        },
+        "process_shared_peak_mib": {
+          "n": 3,
+          "median": 131.41,
+          "min": 131.41,
+          "max": 131.41,
+          "values": [
+            131.41,
+            131.41,
+            131.41
+          ]
+        },
+        "adapter_dedicated_free_min_mib": {
+          "n": 3,
+          "median": 6146.18,
+          "min": 6146.18,
+          "max": 6146.93,
+          "values": [
+            6146.18,
+            6146.93,
+            6146.18
+          ]
+        }
+      },
+      "cli_probe": null,
+      "failure": null,
+      "gpu_log_evidence": [
+        "0.01.097.896 I cmn  common_param:   - ROCm0   : AMD Radeon RX 9070 XT (16304 MiB, 16152 MiB free)",
+        "0.01.210.666 I llama_prepare_model_devices: using device ROCm0 (AMD Radeon RX 9070 XT) (0000:03:00.0) - 16152 MiB free",
+        "0.01.778.326 I load_tensors: offloading 35 repeating layers to GPU",
+        "0.01.778.326 I load_tensors: offloaded 37/37 layers to GPU",
+        "0.01.778.332 I load_tensors:   CPU_Mapped model buffer size =   333.84 MiB",
+        "0.01.778.333 I load_tensors:        ROCm0 model buffer size =  4455.34 MiB",
+        "0.04.121.168 I llama_kv_cache:      ROCm0 KV buffer size =   576.00 MiB",
+        "0.04.155.694 I sched_reserve:      ROCm0 compute buffer size =   124.02 MiB",
+        "0.04.155.704 I sched_reserve:  ROCm_Host compute buffer size =    44.02 MiB",
+        "0.04.161.090 I clip_ctx: CLIP using ROCm0 backend",
+        "0.08.955.617 I reserve_compute_meta:      ROCm0 compute buffer size =   105.15 MiB",
+        "0.08.955.627 I reserve_compute_meta:        CPU compute buffer size =     7.04 MiB",
+        "rocblaslt error: Cannot read \"TensileLibrary_lazy_gfx1201.dat\": No error",
+        "rocblaslt error: Could not load \"TensileLibrary_lazy_gfx1201.dat\""
+      ],
+      "requests": {
+        "A": {
+          "name": "A",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.1934271000791341,
+            "total_s": 3.252271000063047,
+            "prompt_per_second": 690.0312739980635,
+            "predicted_per_second": 83.35256434981405,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 179.702,
+            "predicted_n": 256,
+            "predicted_ms": 3059.294
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 9651.09,
+            "adapter_shared_peak_mib": 570.2,
+            "process_dedicated_peak_mib": 6201.12,
+            "process_shared_peak_mib": 124.62,
+            "adapter_dedicated_free_min_mib": 6537.44
+          },
+          "wddm_samples": 12,
+          "source_evidence_id": "hip-4096-A"
+        },
+        "B": {
+          "name": "B",
+          "answer_present": true,
+          "finish_reason": "stop",
+          "prompt_sha256": "46b8402ba99f7726424a343e1bcabaced5f681168bc06326c01e836e87d57b8c",
+          "image_sha256": "db424d2d9652136ca1341a25278c87114d0c15b0559cf484498d93756fa2f1cc",
+          "metrics": {
+            "ttft_s": 0.9870862999232486,
+            "total_s": 3.224097799975425,
+            "prompt_per_second": 688.8586795655455,
+            "predicted_per_second": 85.38541456183422,
+            "completion_tokens": 192
+          },
+          "server_timing": {
+            "prompt_n": 640,
+            "prompt_ms": 929.073,
+            "predicted_n": 192,
+            "predicted_ms": 2236.916
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": 588.923,
+            "image_embed_decode_ms": 246,
+            "visual_tokens": 598
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 10174.12,
+            "adapter_shared_peak_mib": 576.99,
+            "process_dedicated_peak_mib": 6644.89,
+            "process_shared_peak_mib": 131.41,
+            "adapter_dedicated_free_min_mib": 6014.41
+          },
+          "wddm_samples": 13,
+          "source_evidence_id": "hip-4096-B"
+        },
+        "C": {
+          "name": "C",
+          "answer_present": true,
+          "finish_reason": "stop",
+          "prompt_sha256": "edf5fcd8b226544175f66e78b7ef6f058b530587413a940ed4c5a9b896efde7c",
+          "image_sha256": "db424d2d9652136ca1341a25278c87114d0c15b0559cf484498d93756fa2f1cc",
+          "metrics": {
+            "ttft_s": 0.5343407000182196,
+            "total_s": 2.7314091000007465,
+            "prompt_per_second": 1351.2341906656995,
+            "predicted_per_second": 86.95327558907431,
+            "completion_tokens": 192
+          },
+          "server_timing": {
+            "prompt_n": 639,
+            "prompt_ms": 472.901,
+            "predicted_n": 192,
+            "predicted_ms": 2196.582
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": 254.353,
+            "image_embed_decode_ms": 162,
+            "visual_tokens": 598
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 10137.12,
+            "adapter_shared_peak_mib": 576.99,
+            "process_dedicated_peak_mib": 6644.89,
+            "process_shared_peak_mib": 131.41,
+            "adapter_dedicated_free_min_mib": 6051.41
+          },
+          "wddm_samples": 10,
+          "source_evidence_id": "hip-4096-C"
+        },
+        "warmup": {
+          "name": "warmup",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.05821259994991124,
+            "total_s": 2.8504517999244854,
+            "prompt_per_second": 2551.440329218107,
+            "predicted_per_second": 91.33564955764892,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 48.6,
+            "predicted_n": 256,
+            "predicted_ms": 2791.9
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 10044.35,
+            "adapter_shared_peak_mib": 576.99,
+            "process_dedicated_peak_mib": 6644.89,
+            "process_shared_peak_mib": 131.41,
+            "adapter_dedicated_free_min_mib": 6144.18
+          },
+          "wddm_samples": 11,
+          "source_evidence_id": "hip-4096-warmup"
+        },
+        "T1": {
+          "name": "T1",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.05459139996673912,
+            "total_s": 2.8009307000320405,
+            "prompt_per_second": 2742.877366837728,
+            "predicted_per_second": 92.85669808136213,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 45.208,
+            "predicted_n": 256,
+            "predicted_ms": 2746.167
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 10042.35,
+            "adapter_shared_peak_mib": 576.99,
+            "process_dedicated_peak_mib": 6644.89,
+            "process_shared_peak_mib": 131.41,
+            "adapter_dedicated_free_min_mib": 6146.18
+          },
+          "wddm_samples": 11,
+          "source_evidence_id": "hip-4096-T1"
+        },
+        "T2": {
+          "name": "T2",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.05621949990745634,
+            "total_s": 2.8154651999939233,
+            "prompt_per_second": 2608.4395641381634,
+            "predicted_per_second": 92.42227920589329,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 47.538,
+            "predicted_n": 256,
+            "predicted_ms": 2759.075
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 10041.6,
+            "adapter_shared_peak_mib": 576.99,
+            "process_dedicated_peak_mib": 6644.89,
+            "process_shared_peak_mib": 131.41,
+            "adapter_dedicated_free_min_mib": 6146.93
+          },
+          "wddm_samples": 11,
+          "source_evidence_id": "hip-4096-T2"
+        },
+        "T3": {
+          "name": "T3",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.051526400027796626,
+            "total_s": 2.814187900046818,
+            "prompt_per_second": 2677.4339818193594,
+            "predicted_per_second": 92.31658143372358,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 46.313,
+            "predicted_n": 256,
+            "predicted_ms": 2762.234
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 10042.35,
+            "adapter_shared_peak_mib": 576.99,
+            "process_dedicated_peak_mib": 6644.89,
+            "process_shared_peak_mib": 131.41,
+            "adapter_dedicated_free_min_mib": 6146.18
+          },
+          "wddm_samples": 10,
+          "source_evidence_id": "hip-4096-T3"
+        }
+      }
+    },
+    "hip-8192": {
+      "process_start_to_health_s": 4.7595437000272796,
+      "baseline_mib": {
+        "adapter_dedicated": 3399.46,
+        "adapter_shared": 445.58,
+        "adapter_capacity": 16188.53
+      },
+      "peak_memory_mib": {
+        "adapter_dedicated_peak_mib": 10177.6,
+        "adapter_shared_peak_mib": 574.2,
+        "process_dedicated_peak_mib": 6782.14,
+        "process_shared_peak_mib": 128.62,
+        "adapter_dedicated_free_min_mib": 6010.93
+      },
+      "wddm_samples": 65,
+      "trials_completed": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "warmup_completed": true,
+      "trial_stats": {
+        "ttft_s": {
+          "n": 3,
+          "median": 0.056808600085787475,
+          "min": 0.05620640004053712,
+          "max": 0.06795860000420362,
+          "values": [
+            0.06795860000420362,
+            0.056808600085787475,
+            0.05620640004053712
+          ]
+        },
+        "total_s": {
+          "n": 3,
+          "median": 2.826799700036645,
+          "min": 2.8232542000478134,
+          "max": 2.865820800070651,
+          "values": [
+            2.8232542000478134,
+            2.865820800070651,
+            2.826799700036645
+          ]
+        },
+        "prompt_per_second": {
+          "n": 3,
+          "median": 2609.3177896553175,
+          "min": 2548.503781650773,
+          "max": 2655.2462526766594,
+          "values": [
+            2655.2462526766594,
+            2548.503781650773,
+            2609.3177896553175
+          ]
+        },
+        "predicted_per_second": {
+          "n": 3,
+          "median": 92.04138036082387,
+          "min": 90.79272732451635,
+          "max": 92.55975639724033,
+          "values": [
+            92.55975639724033,
+            90.79272732451635,
+            92.04138036082387
+          ]
+        },
+        "completion_tokens": {
+          "n": 3,
+          "median": 256,
+          "min": 256,
+          "max": 256,
+          "values": [
+            256,
+            256,
+            256
+          ]
+        }
+      },
+      "trial_memory_mib": {
+        "adapter_dedicated_peak_mib": {
+          "n": 3,
+          "median": 10177.35,
+          "min": 10175.85,
+          "max": 10177.6,
+          "values": [
+            10177.35,
+            10177.6,
+            10175.85
+          ]
+        },
+        "adapter_shared_peak_mib": {
+          "n": 3,
+          "median": 574.2,
+          "min": 574.2,
+          "max": 574.2,
+          "values": [
+            574.2,
+            574.2,
+            574.2
+          ]
+        },
+        "process_dedicated_peak_mib": {
+          "n": 3,
+          "median": 6782.14,
+          "min": 6782.14,
+          "max": 6782.14,
+          "values": [
+            6782.14,
+            6782.14,
+            6782.14
+          ]
+        },
+        "process_shared_peak_mib": {
+          "n": 3,
+          "median": 128.62,
+          "min": 128.62,
+          "max": 128.62,
+          "values": [
+            128.62,
+            128.62,
+            128.62
+          ]
+        },
+        "adapter_dedicated_free_min_mib": {
+          "n": 3,
+          "median": 6011.18,
+          "min": 6010.93,
+          "max": 6012.68,
+          "values": [
+            6011.18,
+            6010.93,
+            6012.68
+          ]
+        }
+      },
+      "cli_probe": null,
+      "failure": null,
+      "gpu_log_evidence": [
+        "0.00.684.830 I cmn  common_param:   - ROCm0   : AMD Radeon RX 9070 XT (16304 MiB, 16152 MiB free)",
+        "0.00.776.228 I llama_prepare_model_devices: using device ROCm0 (AMD Radeon RX 9070 XT) (0000:03:00.0) - 16152 MiB free",
+        "0.01.314.921 I load_tensors: offloading 35 repeating layers to GPU",
+        "0.01.314.921 I load_tensors: offloaded 37/37 layers to GPU",
+        "0.01.314.924 I load_tensors:   CPU_Mapped model buffer size =   333.84 MiB",
+        "0.01.314.925 I load_tensors:        ROCm0 model buffer size =  4455.34 MiB",
+        "0.03.483.657 I llama_kv_cache:      ROCm0 KV buffer size =  1152.00 MiB",
+        "0.03.511.247 I sched_reserve:      ROCm0 compute buffer size =   128.02 MiB",
+        "0.03.511.254 I sched_reserve:  ROCm_Host compute buffer size =    48.02 MiB",
+        "0.03.512.490 I clip_ctx: CLIP using ROCm0 backend"
+      ],
+      "requests": {
+        "warmup": {
+          "name": "warmup",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.15274290007073432,
+            "total_s": 3.0818945000646636,
+            "prompt_per_second": 840.1994796183868,
+            "predicted_per_second": 87.05047391302121,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 147.584,
+            "predicted_n": 256,
+            "predicted_ms": 2929.335
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 10177.35,
+            "adapter_shared_peak_mib": 574.2,
+            "process_dedicated_peak_mib": 6782.14,
+            "process_shared_peak_mib": 128.62,
+            "adapter_dedicated_free_min_mib": 6011.18
+          },
+          "wddm_samples": 12,
+          "source_evidence_id": "hip-8192-warmup"
+        },
+        "T1": {
+          "name": "T1",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.06795860000420362,
+            "total_s": 2.8232542000478134,
+            "prompt_per_second": 2655.2462526766594,
+            "predicted_per_second": 92.55975639724033,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 46.7,
+            "predicted_n": 256,
+            "predicted_ms": 2754.977
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 10177.35,
+            "adapter_shared_peak_mib": 574.2,
+            "process_dedicated_peak_mib": 6782.14,
+            "process_shared_peak_mib": 128.62,
+            "adapter_dedicated_free_min_mib": 6011.18
+          },
+          "wddm_samples": 10,
+          "source_evidence_id": "hip-8192-T1"
+        },
+        "T2": {
+          "name": "T2",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.056808600085787475,
+            "total_s": 2.865820800070651,
+            "prompt_per_second": 2548.503781650773,
+            "predicted_per_second": 90.79272732451635,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 48.656,
+            "predicted_n": 256,
+            "predicted_ms": 2808.595
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 10177.6,
+            "adapter_shared_peak_mib": 574.2,
+            "process_dedicated_peak_mib": 6782.14,
+            "process_shared_peak_mib": 128.62,
+            "adapter_dedicated_free_min_mib": 6010.93
+          },
+          "wddm_samples": 11,
+          "source_evidence_id": "hip-8192-T2"
+        },
+        "T3": {
+          "name": "T3",
+          "answer_present": true,
+          "finish_reason": "length",
+          "prompt_sha256": "421e80f0978e6dcb8930017637349f0d104839a86a1fa32a08922ffef0ba1997",
+          "image_sha256": null,
+          "metrics": {
+            "ttft_s": 0.05620640004053712,
+            "total_s": 2.826799700036645,
+            "prompt_per_second": 2609.3177896553175,
+            "predicted_per_second": 92.04138036082387,
+            "completion_tokens": 256
+          },
+          "server_timing": {
+            "prompt_n": 124,
+            "prompt_ms": 47.522,
+            "predicted_n": 256,
+            "predicted_ms": 2770.493
+          },
+          "vision_ms_and_tokens": {
+            "image_preprocess_ms": null,
+            "vision_encode_ms": null,
+            "image_embed_decode_ms": null,
+            "visual_tokens": null
+          },
+          "memory_mib": {
+            "adapter_dedicated_peak_mib": 10175.85,
+            "adapter_shared_peak_mib": 574.2,
+            "process_dedicated_peak_mib": 6782.14,
+            "process_shared_peak_mib": 128.62,
+            "adapter_dedicated_free_min_mib": 6012.68
+          },
+          "wddm_samples": 11,
+          "source_evidence_id": "hip-8192-T3"
+        }
+      }
+    },
+    "vulkan-cli": {
+      "process_start_to_health_s": null,
+      "baseline_mib": {
+        "adapter_dedicated": 3435.21,
+        "adapter_shared": 445.58,
+        "adapter_capacity": 16188.53
+      },
+      "peak_memory_mib": {
+        "adapter_dedicated_peak_mib": 9731.65,
+        "adapter_shared_peak_mib": 527.98,
+        "process_dedicated_peak_mib": 6303.68,
+        "process_shared_peak_mib": 82.4,
+        "adapter_dedicated_free_min_mib": 6456.88
+      },
+      "wddm_samples": 46,
+      "trials_completed": [],
+      "warmup_completed": false,
+      "trial_stats": {
+        "ttft_s": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "total_s": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "prompt_per_second": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "predicted_per_second": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "completion_tokens": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        }
+      },
+      "trial_memory_mib": {
+        "adapter_dedicated_peak_mib": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "adapter_shared_peak_mib": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "process_dedicated_peak_mib": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "process_shared_peak_mib": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "adapter_dedicated_free_min_mib": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        }
+      },
+      "cli_probe": {
+        "total_process_s": 11.997400199994445,
+        "status": 0
+      },
+      "failure": null,
+      "gpu_log_evidence": [
+        "0.00.256.460 I llama_prepare_model_devices: using device Vulkan0 (AMD Radeon RX 9070 XT) (unknown id) - 15416 MiB free",
+        "0.01.238.752 I load_tensors: offloading 35 repeating layers to GPU",
+        "0.01.238.752 I load_tensors: offloaded 37/37 layers to GPU",
+        "0.01.238.757 I load_tensors:   CPU_Mapped model buffer size =   333.84 MiB",
+        "0.01.238.758 I load_tensors:      Vulkan0 model buffer size =  4455.34 MiB",
+        "0.03.249.620 I llama_kv_cache:    Vulkan0 KV buffer size =   576.00 MiB",
+        "0.03.320.149 I sched_reserve:    Vulkan0 compute buffer size =   304.75 MiB",
+        "0.03.320.159 I sched_reserve: Vulkan_Host compute buffer size =    44.02 MiB",
+        "0.03.322.488 I clip_ctx: CLIP using Vulkan0 backend",
+        "0.06.078.930 I reserve_compute_meta:    Vulkan0 compute buffer size =   109.39 MiB",
+        "0.06.078.940 I reserve_compute_meta:        CPU compute buffer size =     7.04 MiB"
+      ],
+      "requests": {}
+    },
+    "hip-cli": {
+      "process_start_to_health_s": null,
+      "baseline_mib": {
+        "adapter_dedicated": 3396.21,
+        "adapter_shared": 445.58,
+        "adapter_capacity": 16188.53
+      },
+      "peak_memory_mib": {
+        "adapter_dedicated_peak_mib": 9998.66,
+        "adapter_shared_peak_mib": 576.37,
+        "process_dedicated_peak_mib": 6602.95,
+        "process_shared_peak_mib": 130.79,
+        "adapter_dedicated_free_min_mib": 6189.87
+      },
+      "wddm_samples": 32,
+      "trials_completed": [],
+      "warmup_completed": false,
+      "trial_stats": {
+        "ttft_s": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "total_s": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "prompt_per_second": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "predicted_per_second": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "completion_tokens": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        }
+      },
+      "trial_memory_mib": {
+        "adapter_dedicated_peak_mib": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "adapter_shared_peak_mib": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "process_dedicated_peak_mib": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "process_shared_peak_mib": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        },
+        "adapter_dedicated_free_min_mib": {
+          "n": 0,
+          "median": null,
+          "min": null,
+          "max": null,
+          "values": []
+        }
+      },
+      "cli_probe": {
+        "total_process_s": 8.237755500013009,
+        "status": 0
+      },
+      "failure": null,
+      "gpu_log_evidence": [
+        "0.00.791.997 I llama_prepare_model_devices: using device ROCm0 (AMD Radeon RX 9070 XT) (0000:03:00.0) - 16152 MiB free",
+        "0.01.368.640 I load_tensors: offloading 35 repeating layers to GPU",
+        "0.01.368.640 I load_tensors: offloaded 37/37 layers to GPU",
+        "0.01.368.645 I load_tensors:   CPU_Mapped model buffer size =   333.84 MiB",
+        "0.01.368.646 I load_tensors:        ROCm0 model buffer size =  4455.34 MiB",
+        "0.03.526.336 I llama_kv_cache:      ROCm0 KV buffer size =   576.00 MiB",
+        "0.03.560.908 I sched_reserve:      ROCm0 compute buffer size =   304.75 MiB",
+        "0.03.560.916 I sched_reserve:  ROCm_Host compute buffer size =    44.02 MiB",
+        "0.03.562.369 I clip_ctx: CLIP using ROCm0 backend",
+        "0.04.507.419 I reserve_compute_meta:      ROCm0 compute buffer size =   105.15 MiB",
+        "0.04.507.429 I reserve_compute_meta:        CPU compute buffer size =     7.04 MiB",
+        "rocblaslt error: Cannot read \"TensileLibrary_lazy_gfx1201.dat\": No error",
+        "rocblaslt error: Could not load \"TensileLibrary_lazy_gfx1201.dat\""
+      ],
+      "requests": {}
+    }
+  },
+  "independent_cpu_probes": {
+    "cpu-image-preprocess": {
+      "metric": "native CPU image resize/normalize and image-token chunk construction",
+      "native_call": "mtmd_tokenize_from_parts (one already-decoded bitmap, no user-text part)",
+      "excludes": "JPEG decoding, model load, visual encoding and LLM evaluation",
+      "image_sha256": "db424d2d9652136ca1341a25278c87114d0c15b0559cf484498d93756fa2f1cc",
+      "image_tokens": 598,
+      "first_call_ms": 12.3733,
+      "repeats_ms": [
+        11.0577,
+        11.8654,
+        11.5427,
+        11.0511,
+        12.33
+      ],
+      "median_ms": 11.5427,
+      "min_ms": 11.0511,
+      "max_ms": 12.33,
+      "source_evidence_id": "cpu-image-preprocess"
+    },
+    "cpu-jpeg-decode": {
+      "metric": "mtmd bitmap input: content SHA-256 + STB decode to RGB + bitmap construction",
+      "excludes": [
+        "file I/O",
+        "resize",
+        "normalize",
+        "visual encoding",
+        "LLM evaluation"
+      ],
+      "dll_sha256": "49db0b2a4a3b7dd1a8f1f291ee2cc4c320b147d7b5b218962c3ffc4a91f27247",
+      "image_sha256": "db424d2d9652136ca1341a25278c87114d0c15b0559cf484498d93756fa2f1cc",
+      "size": [
+        829,
+        745
+      ],
+      "first_call_ms": 7.6168,
+      "repeats_ms": [
+        8.9869,
+        8.0852,
+        8.3444,
+        7.4689,
+        7.361
+      ],
+      "median_ms": 8.0852,
+      "min_ms": 7.361,
+      "max_ms": 8.9869,
+      "source_evidence_id": "cpu-jpeg-decode"
+    }
+  },
+  "limitations": [
+    "One public smear was used; no accuracy rate can be inferred.",
+    "No long-duration stability or reboot-to-reboot reproducibility test was performed.",
+    "Three warmed text requests are descriptive samples, not statistical proof of general backend superiority.",
+    "Round-one B and C reused the same image and were run in that order; their cold/warm difference is material.",
+    "Full GPU layer offload does not imply zero CPU work or zero shared memory.",
+    "The user later reported recovery after a PC reboot; AMD driver causation remains unverified."
+  ],
+  "current_read_only_observation": {
+    "observed_date": "2026-12-06",
+    "last_boot": "2026-12-06T11:34:17.5000000+08:00",
+    "gpu": {
+      "Name": "AMD Radeon RX 9070 XT",
+      "DriverVersion": "32.0.31044.16",
+      "DriverDate": "2026-09-09"
+    },
+    "inference_retest_in_this_observation": false,
+    "reboot_recovery": "User-reported, not independently reproduced",
+    "amd_driver_causality": "Unconfirmed"
+  },
+  "separate_desktop_control_verification": {
+    "date": "2026-12-06",
+    "regression_checks": 16,
+    "stop_restart_stop_passed": true,
+    "recorded_adapter_dedicated_gib_before": 10.81,
+    "recorded_adapter_dedicated_gib_after": 3.63,
+    "protected_processes_missing_count": 0,
+    "relation_to_driver_hypothesis": "Separate proven launcher routing mismatch, not evidence that the AMD driver caused the reboot-related symptom.",
+    "source_evidence_id": "desktop-control-result"
+  }
+}

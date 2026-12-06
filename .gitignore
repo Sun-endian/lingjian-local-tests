@@ -1,0 +1,12 @@
+# Only sanitized publication files belong in this repository.
+private-source-map*
+*.env
+*.gguf
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.sqlite
+*.db
+*.dmp
+*.log
